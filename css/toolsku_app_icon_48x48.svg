@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <!-- Background squircle warna slate-900 agar kontras tajam di ukuran 48x48 -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0F172A"/>
+  
+  <!-- Frame tepi tipis -->
+  <rect x="2.5" y="2.5" width="43" height="43" rx="11.5" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Monogram "T" geometris + kotak utilitas di bawah kanan -->
+  <!-- Batang horizontal atas huruf T -->
+  <rect x="12" y="13" width="24" height="5.5" rx="2.75" fill="#F8FAFC"/>
+  
+  <!-- Batang vertikal tengah huruf T -->
+  <rect x="21.25" y="16" width="5.5" height="19" rx="2.75" fill="#F8FAFC"/>
+
+  <!-- Aksen blok utilitas sky-blue di sudut kanan bawah (melambangkan modul tools) -->
+  <rect x="29.5" y="27.5" width="6.5" height="6.5" rx="2" fill="#38BDF8"/>
+</svg>

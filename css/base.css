@@ -1,0 +1,37 @@
+        /* Custom Variables & Base Styling - Clean Daylight Coastal Palette */
+        :root {
+            --bg-primary: #F7F9FC;
+            --surface-white: #FFFFFF;
+            --surface-muted: #EEF3F8;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border-subtle: #E2E8F0;
+            --accent-sky: #0284C7;
+            --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
