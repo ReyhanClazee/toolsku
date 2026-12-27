@@ -1,0 +1,1 @@
+{"description":"Toolsku — All-in-One Online Tools (lokal: node server.js; deploy: Vercel)","engines":{"node":"22.x"},"name":"toolsku","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}

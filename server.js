@@ -142,6 +142,16 @@ function formatTelegramMessage(category, sender, message) {
     ].join('\n');
 }
 
+function clientIp(request) {
+    // Di Vercel socket adalah proxy; IP asli di x-forwarded-for.
+    // Lokal header itu tidak dipercaya (bisa dipalsukan).
+    if (process.env.VERCEL) {
+        const forwarded = String(request.headers['x-forwarded-for'] || '').split(',')[0].trim();
+        if (forwarded) return forwarded;
+    }
+    return request.socket?.remoteAddress || 'unknown';
+}
+
 function isRateLimited(address) {
     const now = Date.now();
     const recentRequests = (requestsByAddress.get(address) || [])
@@ -220,7 +230,7 @@ async function handleFeedback(request, response) {
     if (!botToken || !chatId) {
         throw createRequestError(503, 'Konfigurasi Telegram belum tersedia di server.');
     }
-    if (isRateLimited(request.socket.remoteAddress || 'unknown')) {
+    if (isRateLimited(clientIp(request))) {
         throw createRequestError(429, 'Tunggu sebentar sebelum mengirim feedback lagi.');
     }
 
@@ -743,7 +753,7 @@ async function handleOnline(request, response) {
     if (typeof url !== 'string' || !url.trim() || url.length > 2000) {
         throw createRequestError(400, 'URL wajib diisi dan maksimal 2000 karakter.');
     }
-    if (isOnlineRateLimited(request.socket.remoteAddress || 'unknown')) {
+    if (isOnlineRateLimited(clientIp(request))) {
         throw createRequestError(429, 'Terlalu banyak pemeriksaan. Tunggu sebentar lalu coba lagi.');
     }
     if (onlineInFlight >= 4) {
@@ -1255,7 +1265,7 @@ async function handleUnggulanCreate(request, response) {
         throw createRequestError(429, 'Antrean Unggulan sedang penuh. Coba lagi beberapa menit lagi.');
     }
     const validUrl = await validatePublicUrl(url);
-    if (isUnggulanRateLimited(request.socket.remoteAddress || 'unknown')) {
+    if (isUnggulanRateLimited(clientIp(request))) {
         throw createRequestError(429, 'Batas 10 proses Unggulan per jam tercapai. Tunggu sebentar lalu coba lagi.');
     }
     await requireYtdlp();
@@ -1403,7 +1413,7 @@ async function handleRequest(request, response) {
     }
 }
 
-const server = http.createServer((request, response) => {
+function requestListener(request, response) {
     handleRequest(request, response).catch((error) => {
         if (response.headersSent) {
             response.destroy();
@@ -1415,7 +1425,9 @@ const server = http.createServer((request, response) => {
             error: error.statusCode ? error.message : 'Terjadi kesalahan pada server.'
         });
     });
-});
+}
+
+const server = http.createServer(requestListener);
 
 server.requestTimeout = 60000; // tool Online bisa memeriksa beberapa sumber berurutan
 server.headersTimeout = 10000;
@@ -1447,4 +1459,4 @@ if (require.main === module) server.listen(port, process.env.HOST || '0.0.0.0', 
         });
 });
 
-module.exports = { isPublicIp, validatePublicUrl, fetchPublic, tlsCheckRaw, sslInfo, faviconInfo, safetyInfo, urlHeuristics, securityHeaderSummary, safeFileName, ytdlpErrorMessage, metadataSummary, zipStoreToFile, UNGGULAN_LIMITS, server };
+module.exports = { requestListener, clientIp, isPublicIp, validatePublicUrl, fetchPublic, tlsCheckRaw, sslInfo, faviconInfo, safetyInfo, urlHeuristics, securityHeaderSummary, safeFileName, ytdlpErrorMessage, metadataSummary, zipStoreToFile, UNGGULAN_LIMITS, server };

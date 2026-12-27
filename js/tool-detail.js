@@ -13374,7 +13374,7 @@
             'http-header-checker': {
                 body: `
                         ${onlineUrlInput('httpheaders', 'URL yang diperiksa', 'https://example.com')}
-                        ${easyNote('Server Toolsku meminta URL itu (GET, port 80/443 saja, maksimal 5 redirect, timeout 10 detik) lalu menampilkan status, rantai redirect, dan header respons apa adanya; nilai Set-Cookie disembunyikan. Ringkasan header keamanan hanya penanda ada/tidak — tidak adanya header tidak otomatis berarti situs tidak aman. Alamat lokal/privat/metadata ditolak anti-SSRF. Tool ini butuh server.js Toolsku berjalan; di hosting statis saja akan berpesan jelas. ' + ONLINE_PRIVASI)}
+                        ${easyNote('Server Toolsku meminta URL itu (GET, port 80/443 saja, maksimal 5 redirect, timeout 10 detik) lalu menampilkan status, rantai redirect, dan header respons apa adanya; nilai Set-Cookie disembunyikan. Ringkasan header keamanan hanya penanda ada/tidak — tidak adanya header tidak otomatis berarti situs tidak aman. Alamat lokal/privat/metadata ditolak anti-SSRF. Tool ini butuh backend Toolsku berjalan (Vercel Functions atau node server.js); di hosting statis saja akan berpesan jelas. ' + ONLINE_PRIVASI)}
                         ${onlineConsent('httpheaders', 'server Toolsku lalu situs tujuan')}
                         ${easyRunButton('httpheaders', 'Periksa Header')}
                         ${easyResult(12)}`,
@@ -13383,7 +13383,7 @@
             'favicon-checker': {
                 body: `
                         ${onlineUrlInput('favicon', 'URL atau domain website', 'https://en.wikipedia.org')}
-                        ${easyNote('Server Toolsku membuka halaman itu (maksimal 256 KB HTML), membaca tag ikon yang benar-benar terpasang, lalu memeriksa maksimal 8 kandidat ikon (termasuk /favicon.ico dan /apple-touch-icon.png bawaan): status, tipe, dan ukuran aslinya. Bukan tebakan dari cache Google — bila situs tidak memasang ikon, hasilnya jujur tidak ditemukan. Butuh server.js Toolsku berjalan. ' + ONLINE_PRIVASI)}
+                        ${easyNote('Server Toolsku membuka halaman itu (maksimal 256 KB HTML), membaca tag ikon yang benar-benar terpasang, lalu memeriksa maksimal 8 kandidat ikon (termasuk /favicon.ico dan /apple-touch-icon.png bawaan): status, tipe, dan ukuran aslinya. Bukan tebakan dari cache Google — bila situs tidak memasang ikon, hasilnya jujur tidak ditemukan. Butuh backend Toolsku berjalan (Vercel Functions atau node server.js). ' + ONLINE_PRIVASI)}
                         ${onlineConsent('favicon', 'server Toolsku lalu situs tujuan')}
                         ${easyRunButton('favicon', 'Periksa Favicon')}
                         <div id="favicon-preview-wrap" class="hidden space-y-2">
@@ -13406,7 +13406,7 @@
             'ssl-certificate-checker': {
                 body: `
                         ${onlineUrlInput('sslcheck', 'Domain atau URL https', 'https://example.com')}
-                        ${easyNote('Server Toolsku melakukan handshake TLS langsung ke port 443 dan membaca sertifikat yang benar-benar disajikan (penerbit, masa berlaku, nama/SAN, protokol). Bila handshake langsung gagal dari server ini, dipakai data Certificate Transparency publik CertSpotter dan sumbernya dinyatakan jelas di hasil — itu sertifikat terbit terbaru yang cocok, bukan bukti yang sedang disajikan. Butuh server.js Toolsku berjalan. ' + ONLINE_PRIVASI)}
+                        ${easyNote('Server Toolsku melakukan handshake TLS langsung ke port 443 dan membaca sertifikat yang benar-benar disajikan (penerbit, masa berlaku, nama/SAN, protokol). Bila handshake langsung gagal dari server ini, dipakai data Certificate Transparency publik CertSpotter dan sumbernya dinyatakan jelas di hasil — itu sertifikat terbit terbaru yang cocok, bukan bukti yang sedang disajikan. Butuh backend Toolsku berjalan (Vercel Functions atau node server.js). ' + ONLINE_PRIVASI)}
                         ${onlineConsent('sslcheck', 'server Toolsku lalu situs tujuan (dan CertSpotter bila fallback)')}
                         ${easyRunButton('sslcheck', 'Periksa Sertifikat')}
                         ${easyResult(10)}`,
@@ -13415,7 +13415,7 @@
             'url-safety-checker': {
                 body: `
                         ${onlineUrlInput('urlsafety', 'URL yang diperiksa', 'https://example.com')}
-                        ${easyNote('Jujur soal batasnya: pemeriksaan ini menggabungkan pola URL mencurigakan, rantai redirect asli, umur domain dari RDAP publik, dan sertifikat HTTPS. Ini BUKAN pemindaian malware/phishing menyeluruh dan tidak memakai daftar blokir berbayar — hasil bersih bukan jaminan aman mutlak, dan situs berbahaya baru bisa saja lolos. Jangan pernah memasukkan password/OTP hanya karena hasil di sini bersih. Butuh server.js Toolsku berjalan. ' + ONLINE_PRIVASI)}
+                        ${easyNote('Jujur soal batasnya: pemeriksaan ini menggabungkan pola URL mencurigakan, rantai redirect asli, umur domain dari RDAP publik, dan sertifikat HTTPS. Ini BUKAN pemindaian malware/phishing menyeluruh dan tidak memakai daftar blokir berbayar — hasil bersih bukan jaminan aman mutlak, dan situs berbahaya baru bisa saja lolos. Jangan pernah memasukkan password/OTP hanya karena hasil di sini bersih. Butuh backend Toolsku berjalan (Vercel Functions atau node server.js). ' + ONLINE_PRIVASI)}
                         ${onlineConsent('urlsafety', 'server Toolsku, situs tujuan, dan RDAP publik')}
                         ${easyRunButton('urlsafety', 'Periksa Keamanan URL')}
                         ${easyResult(10)}`,
@@ -13468,11 +13468,11 @@
                         </div>
                         ${easyResult(8)}`;
         }
-        const UNGGULAN_NOTE = 'Bekerja lewat yt-dlp + ffmpeg di server Toolsku untuk situs publik yang didukung yt-dlp; situs bisa menolak server ini (bot-check) dan sebagian konten bisa gagal — dinyatakan jujur di hasil. Tanpa login/cookie, tanpa bypass DRM/konten privat/berbayar. Butuh server.js Toolsku berjalan dengan yt-dlp + ffmpeg terpasang; di hosting statis saja akan berpesan jelas.';
+        const UNGGULAN_NOTE = 'Bekerja lewat yt-dlp + ffmpeg di server Toolsku untuk situs publik yang didukung yt-dlp; situs bisa menolak server ini (bot-check) dan sebagian konten bisa gagal — dinyatakan jujur di hasil. Tanpa login/cookie, tanpa bypass DRM/konten privat/berbayar. Di Vercel prosesnya sinkron dalam satu request (maks 300 detik) dengan batas lebih kecil yang disebut di tiap tool; mode lokal node server.js batasnya lebih besar. Di hosting statis saja akan berpesan jelas.';
         Object.assign(toolUi, {
             'mp4-downloader': {
                 body: unggulanBody('mp4dl', 'URL video publik', 'https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm',
-                    'Unduh video jadi MP4 dengan pilihan resolusi sampai kualitas terbaik yang tersedia di sumber. Batas: durasi maks 30 menit, hasil maks 500 MB, antrean server maks 2 proses bersamaan. Tombol Cek Resolusi membaca metadata dulu supaya pilihan resolusinya nyata. ' + UNGGULAN_NOTE,
+                    'Unduh video jadi MP4 dengan pilihan resolusi sampai kualitas terbaik yang tersedia di sumber. Batas Vercel: durasi maks 15 menit, hasil maks 200 MB (lokal: 30 menit/500 MB). Tombol Cek Resolusi membaca metadata dulu supaya pilihan resolusinya nyata. ' + UNGGULAN_NOTE,
                     `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         ${easy9Select('mp4dl-height', 'Resolusi hasil', [['720', '720p'], ['480', '480p'], ['360', '360p'], ['240', '240p'], ['1080', '1080p'], ['0', 'Kualitas terbaik tersedia']])}
                         <div><label class="${labelCls}">Metadata dulu (opsional)</label><button type="button" id="mp4dl-check" class="w-full ${btnSoft}">Cek Resolusi Tersedia</button></div>
@@ -13482,21 +13482,21 @@
             },
             'mp3-downloader': {
                 body: unggulanBody('mp3dl', 'URL video/audio publik', 'https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm',
-                    'Ekstrak audio jadi MP3 asli lewat ffmpeg di server. Batas: durasi maks 15 menit, hasil maks 100 MB. Bitrate lebih tinggi dari sumber tidak menambah kualitas asli. ' + UNGGULAN_NOTE,
+                    'Ekstrak audio jadi MP3 asli lewat ffmpeg di server. Batas: durasi maks 15 menit, hasil maks 100 MB (sama di Vercel dan lokal). Bitrate lebih tinggi dari sumber tidak menambah kualitas asli. ' + UNGGULAN_NOTE,
                     easy9Select('mp3dl-bitrate', 'Bitrate MP3', [['192', '192 kbps'], ['128', '128 kbps'], ['320', '320 kbps'], ['64', '64 kbps']]),
                     'Unduh MP3'),
                 init: () => initUnggulanTool('mp3-downloader')
             },
             'playlist-downloader': {
                 body: unggulanBody('playlistdl', 'URL playlist publik', 'https://www.youtube.com/playlist?list=…',
-                    'Unduh item playlist sekaligus jadi satu ZIP. Batas ketat: maks 20 item pertama, tiap item durasi maks 15 menit, total hasil maks 500 MB; item yang gagal/terlalu panjang dilewati dan jumlah berhasil dinyatakan di hasil. ' + UNGGULAN_NOTE,
+                    'Unduh item playlist sekaligus jadi satu ZIP. Batas ketat Vercel: maks 5 item pertama, tiap item durasi maks 10 menit, total hasil maks 150 MB (lokal: 20 item/15 menit/500 MB); item yang gagal/terlalu panjang dilewati dan jumlah berhasil dinyatakan di hasil. ' + UNGGULAN_NOTE,
                     easy9Select('playlistdl-format', 'Format tiap item', [['mp3', 'MP3 192 kbps'], ['mp4', 'MP4 maks 480p']]),
                     'Unduh Playlist (ZIP)'),
                 init: () => initUnggulanTool('playlist-downloader')
             },
             'channel-downloader': {
                 body: unggulanBody('channeldl', 'URL kanal publik', 'https://www.youtube.com/@BlenderOfficial/videos',
-                    'Unduh video terbaru kanal jadi satu ZIP — bukan seluruh isi kanal tanpa batas. Batas ketat: maks 20 video terbaru, tiap video durasi maks 15 menit, total hasil maks 500 MB; yang gagal/terlalu panjang dilewati dan jumlah berhasil dinyatakan di hasil. ' + UNGGULAN_NOTE,
+                    'Unduh video terbaru kanal jadi satu ZIP — bukan seluruh isi kanal tanpa batas. Batas ketat Vercel: maks 5 video terbaru, tiap video durasi maks 10 menit, total hasil maks 150 MB (lokal: 20 video/15 menit/500 MB); yang gagal/terlalu panjang dilewati dan jumlah berhasil dinyatakan di hasil. ' + UNGGULAN_NOTE,
                     easy9Select('channeldl-format', 'Format tiap video', [['mp3', 'MP3 192 kbps'], ['mp4', 'MP4 maks 480p']]),
                     'Unduh Video Kanal (ZIP)'),
                 init: () => initUnggulanTool('channel-downloader')
@@ -13540,6 +13540,7 @@
             const downloadWrap = document.getElementById(prefix + '-download-wrap');
             const downloadLink = document.getElementById(prefix + '-download');
             let currentJob = null;
+            let currentAbort = null;
             let polling = false;
             if (runBtn) runBtn.dataset.label = runBtn.textContent;
             const setBusy = busy => {
@@ -13556,25 +13557,51 @@
                     throw new Error('Centang dulu pernyataan hak memakai konten di atas — proses tidak dimulai sebelum itu.');
                 }
             };
+            // Lokal: server membalas JSON jobId lalu di-polling.
+            // Vercel: server memproses sinkron dan membalas file
+            // langsung (blob) atau JSON metadata dalam request yang sama.
             const createJob = async (tool, url, extra) => {
                 let response;
+                currentAbort = new AbortController();
+                const timer = setTimeout(() => currentAbort.abort(), 295000);
                 try {
                     response = await fetch('/api/unggulan', {
                         method: 'POST',
                         headers: { 'content-type': 'application/json' },
                         body: JSON.stringify({ tool, url, consent: true, rights: true, ...extra }),
-                        signal: AbortSignal.timeout(30000)
+                        signal: currentAbort.signal
                     });
-                } catch {
-                    throw new Error('Tidak dapat terhubung ke server Toolsku. Tool Unggulan ini butuh server.js Toolsku berjalan dengan yt-dlp + ffmpeg (bukan hosting statis saja).');
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('Proses dibatalkan atau melebihi batas 300 detik di Vercel. Coba konten yang lebih pendek/kecil.');
+                    }
+                    throw new Error('Tidak dapat terhubung ke server Toolsku. Tool Unggulan ini butuh backend Toolsku berjalan (Vercel Functions atau node server.js + yt-dlp/ffmpeg), bukan hosting statis saja.');
+                } finally {
+                    clearTimeout(timer);
+                }
+                const contentType = response.headers.get('content-type') || '';
+                if (response.ok && contentType.includes('application/octet-stream')) {
+                    const disposition = response.headers.get('content-disposition') || '';
+                    const nameMatch = disposition.match(/filename\*=UTF-8''([^;]+)/);
+                    const blob = await response.blob();
+                    let message = 'Selesai. Hasil siap diunduh.';
+                    try {
+                        message = decodeURIComponent(response.headers.get('x-toolsku-message') || '') || message;
+                    } catch { /* header pesan rusak, pakai bawaan */ }
+                    return { syncDone: {
+                        status: 'selesai', message, blob,
+                        fileName: nameMatch ? decodeURIComponent(nameMatch[1]) : 'hasil',
+                        size: blob.size
+                    } };
                 }
                 let data = null;
                 try { data = await response.json(); } catch { /* bukan JSON */ }
                 if (!response.ok || !data || !data.ok) {
                     throw new Error((data && data.error) ||
-                        'Server Toolsku tidak menyediakan endpoint Unggulan. Jalankan lewat node server.js dari folder Toolsku terbaru.');
+                        'Server Toolsku tidak menyediakan endpoint Unggulan. Deploy lewat Vercel atau jalankan node server.js dari folder Toolsku terbaru.');
                 }
-                return data;
+                if (data.jobId) return data;
+                return { syncDone: data }; // metadata sinkron Vercel
             };
             const pollJob = async job => {
                 polling = true;
@@ -13619,7 +13646,12 @@
                 if (downloadWrap) downloadWrap.classList.add('hidden');
                 setToolMessage('Mengirim URL ke server Toolsku…', false);
                 try {
-                    currentJob = await createJob(tool, url.href, extra);
+                    const started = await createJob(tool, url.href, extra);
+                    if (started.syncDone) {
+                        onDone(started.syncDone, null);
+                        return;
+                    }
+                    currentJob = started;
                     const done = await pollJob(currentJob);
                     onDone(done, currentJob);
                 } catch (error) {
@@ -13631,6 +13663,12 @@
                 }
             };
             if (cancelBtn) cancelBtn.addEventListener('click', async () => {
+                if (currentAbort && !currentJob) {
+                    currentAbort.abort();
+                    setToolMessage('Proses dibatalkan.', true);
+                    setBusy(false);
+                    return;
+                }
                 if (!currentJob) return;
                 polling = false;
                 try {
@@ -13675,8 +13713,10 @@
                         return;
                     }
                     if (downloadLink && downloadWrap) {
-                        downloadLink.href =
-                            `/api/unggulan/file?id=${encodeURIComponent(job.jobId)}&token=${encodeURIComponent(job.token)}`;
+                        downloadLink.href = done.blob
+                            ? URL.createObjectURL(done.blob)
+                            : `/api/unggulan/file?id=${encodeURIComponent(job.jobId)}&token=${encodeURIComponent(job.token)}`;
+                        if (done.blob) downloadLink.download = done.fileName || 'hasil';
                         downloadLink.textContent =
                             `Download ${done.fileName || 'Hasil'} (${formatBytes(done.size || 0)})`;
                         downloadWrap.classList.remove('hidden');
@@ -13685,7 +13725,7 @@
                         done.message,
                         `Nama file: ${done.fileName || 'hasil'}`,
                         `Ukuran: ${formatBytes(done.size || 0)}`,
-                        'Tekan tombol Download Hasil di atas. Setelah diunduh (atau 30 menit), file dihapus dari server Toolsku.'
+                        done.blob ? 'Tekan tombol Download Hasil di atas. File sudah diterima browsermu dan salinan sementara di server dihapus setelah terkirim.' : 'Tekan tombol Download Hasil di atas. Setelah diunduh (atau 30 menit), file dihapus dari server Toolsku.'
                     ].join('\n'));
                     setToolMessage('Selesai. Hasil siap diunduh dari server Toolsku.', false);
                 });
@@ -13759,13 +13799,13 @@
                 if (error.name === 'TimeoutError' || error.name === 'AbortError') {
                     throw new Error('Pemeriksaan terlalu lama (45 detik). Situs tujuan mungkin lambat; coba lagi nanti.');
                 }
-                throw new Error('Tidak dapat terhubung ke server Toolsku. Tool ini butuh server.js Toolsku berjalan (bukan hosting statis saja).');
+                throw new Error('Tidak dapat terhubung ke server Toolsku. Tool ini butuh backend Toolsku berjalan (Vercel Functions atau node server.js), bukan hosting statis saja.');
             }
             let data = null;
             try { data = await response.json(); } catch { /* bukan JSON */ }
             if (!response.ok || !data || !data.ok) {
                 throw new Error((data && data.error) ||
-                    'Server Toolsku tidak menyediakan endpoint pemeriksaan online. Jalankan lewat node server.js dari folder Toolsku terbaru.');
+                    'Server Toolsku tidak menyediakan endpoint pemeriksaan online. Deploy lewat Vercel atau jalankan node server.js dari folder Toolsku terbaru.');
             }
             return data.result;
         }
