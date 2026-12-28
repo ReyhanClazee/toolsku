@@ -4,7 +4,7 @@
 
 276 tools dalam satu tempat, langsung dari browser. Cepat, praktis, gratis, dan tanpa login.
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-000000?style=for-the-badge&logo=javascript&logoColor=F7DF1E)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Tools](https://img.shields.io/badge/Tools-276-0EA5E9?style=for-the-badge)](https://toolsku-ochre.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ReyhanClazee/toolsku?style=for-the-badge)](https://github.com/ReyhanClazee/toolsku/stargazers)
