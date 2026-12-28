@@ -1,8 +1,8 @@
 <div align="center">
 
-# Toolsku
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0EA5E9,100:38BDF8&height=220&section=header&text=Toolsku&fontSize=90&fontColor=ffffff&fontAlignY=38&desc=All-in-One%20Online%20Tools&descAlignY=62&descSize=22" alt="Toolsku — All-in-One Online Tools" width="100%" />
 
-All-in-One Online Tools — 276 tools dalam satu tempat, langsung dari browser. Cepat, praktis, gratis, dan tanpa login.
+276 tools dalam satu tempat, langsung dari browser. Cepat, praktis, gratis, dan tanpa login.
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Tools](https://img.shields.io/badge/Tools-276-0EA5E9?style=for-the-badge)](https://toolsku-ochre.vercel.app)
