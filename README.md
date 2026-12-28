@@ -56,3 +56,7 @@ Gunakan tools downloader hanya untuk konten yang memang lo punya hak untuk mengu
 ---
 
 Dibuat oleh [Reyhan](https://github.com/ReyhanClazee).
+
+## Lisensi
+
+Toolsku dirilis di bawah [Lisensi MIT](LICENSE). Bebas dipakai, diubah, dan didistribusikan, termasuk untuk keperluan komersial, selama pemberitahuan hak cipta dan lisensi tetap disertakan.
