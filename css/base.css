@@ -10,18 +10,10 @@
             --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        html.lenis, html.lenis body {
-            height: auto;
-        }
-
-        .lenis.lenis-smooth {
-            scroll-behavior: auto !important;
-        }
-
-        .lenis.lenis-smooth [data-lenis-prevent] {
-            overscroll-behavior: contain;
-        }
-
+        /* Scroll native browser: jangan kunci overflow-y html/body.
+           Smooth-scroll JS (Lenis) dilepas karena membajak wheel dan
+           batas scrollnya basi saat konten berubah tinggi (detail +
+           pratinjau gambar besar) sehingga halaman tak bisa di-scroll. */
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-primary);

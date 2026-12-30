@@ -436,7 +436,9 @@
             const grid = document.getElementById('tools-grid');
             const countBadge = document.getElementById('tools-count-badge');
             if (countBadge) countBadge.textContent = `${allTools.length} Utilitas`;
-            const popularList = allTools.filter(t => t.popular);
+            const popularList = allTools.filter(t => t.popular).slice(0, 8);
+            const homeCats = document.getElementById('home-categories');
+            if (homeCats) homeCats.innerHTML = searchCategories.slice(1).map(cat => `<button type="button" onclick="selectSearchCategory('${cat.id}');switchTab('search')" class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white transition">${cat.label} <span class="opacity-60">${allTools.filter(t => t.category === cat.id).length}</span></button>`).join('');
             grid.innerHTML = popularList.map(tool => `
                 <button onclick="openTool('${tool.id}')" class="tool-card rounded-3xl p-4 text-left flex flex-col justify-between min-h-[124px] group">
                     <div class="flex items-start justify-between">
@@ -482,7 +484,7 @@
                 return `
                     <button 
                         onclick="selectSearchCategory('${cat.id}')" 
-                        class="w-full flex items-center justify-between px-2.5 py-2 rounded-2xl text-left text-xs transition ${
+                        class="shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2.5 lg:py-3 rounded-full lg:rounded-2xl text-left text-xs sm:text-sm transition ${
                             isActive 
                                 ? 'bg-slate-900 text-white font-semibold shadow-2xs' 
                                 : 'text-slate-600 hover:bg-slate-100 font-medium'
@@ -539,9 +541,9 @@
                 return matchCat && matchQuery;
             });
 
-            if (countBadge) {
-                countBadge.textContent = `${filtered.length} Tools`;
-            }
+            if (countBadge) countBadge.textContent = `${filtered.length} Tools`;
+            const sub = document.getElementById('search-subtitle');
+            if (sub) sub.textContent = `${allTools.length} tools, tanpa login`;
 
             if (filtered.length === 0) {
                 listContainer.innerHTML = `
@@ -558,7 +560,7 @@
             }
 
             listContainer.innerHTML = filtered.map(tool => `
-                <button onclick="openTool('${tool.id}')" class="tool-card w-full rounded-3xl p-3.5 text-left flex items-center justify-between gap-3 group">
+                <button onclick="openTool('${tool.id}')" class="tool-card w-full rounded-2xl p-3.5 text-left flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-2xl ${tool.bg} border flex items-center justify-center ${tool.color} shrink-0 group-hover:scale-105 transition-transform duration-300">
                             <i data-lucide="${tool.icon}" class="w-5 h-5"></i>

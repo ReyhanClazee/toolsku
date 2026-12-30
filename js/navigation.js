@@ -34,16 +34,16 @@
 
         // openTool() ada di js/tool-detail.js.
 
-        // 5. Bottom Navigation Logic (Dengan Lenis Smooth Scroll & GSAP View Transition)
+        // 5. Bottom Navigation Logic (scroll native & GSAP View Transition)
         function setActiveNavButton(activeId) {
             const navIds = ['nav-search', 'nav-home', 'nav-info'];
             navIds.forEach(id => {
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 if (id === activeId) {
-                    btn.className = 'nav-btn flex-1 py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all duration-200';
+                    btn.className = 'nav-btn flex-1 py-2.5 px-4 rounded-full flex items-center justify-center gap-1.5 text-[13px] font-semibold bg-slate-900 text-white shadow-sm transition-all duration-200';
                 } else {
-                    btn.className = 'nav-btn flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-all duration-200';
+                    btn.className = 'nav-btn flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-slate-900 transition-all duration-200';
                 }
             });
         }
@@ -77,11 +77,8 @@
                 animateViewEntrance('#view-home');
             }
 
-            if (lenisInstance) {
-                lenisInstance.scrollTo(0, { duration: 0.75 });
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
         }
 
         function selectFeedbackType(btn, category) {
@@ -89,8 +86,8 @@
             if (hiddenInput) hiddenInput.value = category;
 
             document.querySelectorAll('.fb-type-btn').forEach(b => {
-                b.className = 'fb-type-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition';
+                b.className = 'fb-type-btn py-2 px-2 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition';
             });
-            btn.className = 'fb-type-btn py-1.5 px-2 rounded-xl text-[11px] font-semibold bg-slate-900 text-white transition';
+            btn.className = 'fb-type-btn py-2 px-2 rounded-full text-xs font-semibold bg-slate-900 text-white transition';
         }
 

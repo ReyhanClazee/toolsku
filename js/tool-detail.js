@@ -13640,8 +13640,15 @@
                 r.description ? `\nDeskripsi:\n${r.description}` : ''
             ].filter(Boolean).join('\n');
             const runJob = async (tool, extra, onDone) => {
-                requireUnggulanConsent();
-                const url = validateOnlineUrlClient(val(prefix + '-input'));
+                let url;
+                try {
+                    requireUnggulanConsent();
+                    url = validateOnlineUrlClient(val(prefix + '-input'));
+                } catch (error) {
+                    setToolOutput('');
+                    setToolMessage(error.message, true);
+                    return;
+                }
                 setBusy(true);
                 if (downloadWrap) downloadWrap.classList.add('hidden');
                 setToolMessage('Mengirim URL ke server Toolsku…', false);

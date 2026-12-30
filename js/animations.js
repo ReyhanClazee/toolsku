@@ -1,35 +1,17 @@
         // ==========================================
-        // INISIALISASI LENIS, GSAP & MOTION
+        // INISIALISASI GSAP & MOTION (scroll native)
+        // Lenis dilepas: smoothWheel membajak wheel/PageDown dan batas
+        // scrollnya basi saat tinggi konten berubah (buka detail +
+        // pratinjau gambar besar) -> halaman macet tak bisa scroll.
+        // ScrollTrigger tetap jalan di atas scroll native browser.
         // ==========================================
-        let lenisInstance = null;
-
         function initSmoothScrollAndAnimations() {
-            // 1. Setup Lenis Smooth Scroll + sinkronisasi ke GSAP ScrollTrigger
-            if (typeof Lenis !== 'undefined') {
-                lenisInstance = new Lenis({
-                    duration: 1.15,
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    smoothWheel: true,
-                    touchMultiplier: 1.5
-                });
-
-                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                    gsap.registerPlugin(ScrollTrigger);
-                    lenisInstance.on('scroll', ScrollTrigger.update);
-                    gsap.ticker.add((time) => {
-                        lenisInstance.raf(time * 1000);
-                    });
-                    gsap.ticker.lagSmoothing(0);
-                } else {
-                    function raf(time) {
-                        lenisInstance.raf(time);
-                        requestAnimationFrame(raf);
-                    }
-                    requestAnimationFrame(raf);
-                }
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
             }
 
-            // 2. Setup GSAP Entrance, Ambient Breathing & Parallax
+            // Setup GSAP Entrance, Ambient Breathing & Parallax
             if (typeof gsap !== 'undefined') {
                 animateViewEntrance('#view-home');
 
@@ -43,7 +25,7 @@
                     yoyo: true
                 });
 
-                // ScrollTrigger Parallax pada hero arch saat di-scroll dengan Lenis
+                // ScrollTrigger Parallax pada hero arch saat di-scroll (native)
                 if (typeof ScrollTrigger !== 'undefined') {
                     gsap.to('#japan-scenery', {
                         yPercent: 12,

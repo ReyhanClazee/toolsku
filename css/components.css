@@ -104,3 +104,32 @@
                 transform: none !important;
             }
         }
+
+        /* Redesign Home/Search/Information (detail tool tidak diubah) */
+        body { background:#f7f7f5; }
+        .nav-btn svg, .tool-card svg { flex:none; }
+        .category-chips { scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+        .category-chips::-webkit-scrollbar { display:none; }
+        @media (min-width:1024px) {
+            #floating-nav {
+                bottom:auto; top:1.25rem; left:auto; right:max(2rem, calc((100vw - 72rem)/2 + 2rem));
+                transform:none; width:380px; max-width:380px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-ping { animation:none !important; }
+        }
+        #tools-grid .tool-card span, #search-tools-list .tool-card span { max-width:100%; overflow-wrap:anywhere; }
+
+        /* Pratinjau gambar detail dibatasi tingginya di CSS lokal (bukan
+           hanya class Tailwind CDN): gambar besar mis. PNG 2200x1467 tidak
+           mendorong kontrol/format/kualitas/run jauh ke bawah, dan tetap
+           terbatas walau CDN Tailwind lambat/gagal. Logika kompres utuh. */
+        #tool-detail img[id$="-preview"],
+        #tool-detail img[id$="-result-preview"] {
+            max-height: min(45vh, 20rem);
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
